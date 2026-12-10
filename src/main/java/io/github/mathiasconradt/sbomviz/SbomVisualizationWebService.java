@@ -109,7 +109,7 @@ public class SbomVisualizationWebService implements WebService {
         controller.done();
     }
 
-    private void getBranches(Request request, Response response) throws Exception {
+    private void getBranches(Request request, Response response) throws IOException {
         String projectKey = request.mandatoryParam(PARAM_PROJECT_KEY);
         try {
             String branchesJson = callLocal(request, "api/project_branches/list",
@@ -121,7 +121,7 @@ public class SbomVisualizationWebService implements WebService {
         }
     }
 
-    private void getData(Request request, Response response) throws Exception {
+    private void getData(Request request, Response response) throws IOException {
         String projectKey = request.mandatoryParam(PARAM_PROJECT_KEY);
         String branch = request.param(PARAM_BRANCH);
         boolean noCache = "true".equalsIgnoreCase(request.param("noCache"));

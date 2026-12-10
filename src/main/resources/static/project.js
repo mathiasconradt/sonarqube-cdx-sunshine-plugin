@@ -56,7 +56,7 @@ function rowMatches(row, terms) {
   });
 }
 
-var _cdxSunshineProjectHandler = function (options) {
+const _cdxSunshineProjectHandler = function (options) {
   const el = options.el;
   // S6582 — use optional chaining instead of a && a.b
   const projectKey = options.component?.key ||
@@ -260,11 +260,14 @@ var _cdxSunshineProjectHandler = function (options) {
   }
 
   // resolve authoritative base URL from sonar.core.serverBaseURL, then fetch branches
-  // void — resolveBaseUrl swallows its own errors and the branches fetch below ends with .catch
-  void resolveBaseUrl().then(function () {
-  fetch(getBaseUrl() + '/api/cdxsunshine/branches?projectKey=' + encodeURIComponent(projectKey), {
-    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-  })
+  // void — resolveBaseUrl swallows its own errors and the chain below ends with .catch
+  // S9381 — flat chain: return the branches fetch instead of nesting it inside .then
+  void resolveBaseUrl()
+    .then(function () {
+      return fetch(getBaseUrl() + '/api/cdxsunshine/branches?projectKey=' + encodeURIComponent(projectKey), {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      });
+    })
     .then(function (r) { return r.json(); })
     .then(function (data) {
       if (data.error) {
@@ -334,7 +337,6 @@ var _cdxSunshineProjectHandler = function (options) {
         '</div>';
       loadAndRender(null);
     });
-  }); // end resolveBaseUrl().then
 
   return function () {
     el.innerHTML = '';

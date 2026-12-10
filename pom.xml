@@ -6,7 +6,7 @@
 
   <groupId>io.github.mathiasconradt</groupId>
   <artifactId>sonarqube-cdx-sunshine-plugin</artifactId>
-  <version>0.4.1</version>
+  <version>0.4.2</version>
   <packaging>sonar-plugin</packaging>
 
   <name>SBOM Visualization</name>

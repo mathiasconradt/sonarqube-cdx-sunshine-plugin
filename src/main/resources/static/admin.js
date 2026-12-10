@@ -39,7 +39,7 @@ function settingMap(settings) {
   return map;
 }
 
-var _cdxSunshineAdminHandler = function (options) {
+const _cdxSunshineAdminHandler = function (options) {
   const el = options.el;
   const COMPONENT_LIMIT_KEY = 'cdxsunshine.largeGraph.componentLimit';
   const EDGE_LIMIT_KEY      = 'cdxsunshine.largeGraph.edgeLimit';
@@ -137,9 +137,10 @@ var _cdxSunshineAdminHandler = function (options) {
     return String(value);
   }
 
-  function setSetting(key, value) {
+  // S9381 — async/await instead of nesting r.text().then inside fetch().then
+  async function setSetting(key, value) {
     const body = 'key=' + encodeURIComponent(key) + '&value=' + encodeURIComponent(value);
-    return fetch(getBaseUrl() + '/api/settings/set', {
+    const r = await fetch(getBaseUrl() + '/api/settings/set', {
       method: 'POST',
       headers: {
         'X-Requested-With': 'XMLHttpRequest',
@@ -147,13 +148,11 @@ var _cdxSunshineAdminHandler = function (options) {
         'Content-Type': 'application/x-www-form-urlencoded'
       },
       body: body
-    }).then(function (r) {
-      if (!r.ok) {
-        return r.text().then(function (t) {
-          throw new Error(t || ('Failed to save ' + key));
-        });
-      }
     });
+    if (!r.ok) {
+      const t = await r.text();
+      throw new Error(t || ('Failed to save ' + key));
+    }
   }
 
   fetch(getBaseUrl() + '/api/settings/values?keys=' + [
